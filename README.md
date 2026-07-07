@@ -37,4 +37,4 @@ O desenvolvimento foi guiado por padrões de mercado para garantir um código li
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/seu-usuario/booking-page.git](https://github.com/seu-usuario/booking-page.git)
+   git clone https://github.com/AlexSousa4/AgendamentoAPI
