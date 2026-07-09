@@ -1,49 +1,39 @@
 package br.com.agenda.agendamento.controller;
 
 import br.com.agenda.agendamento.model.Consulta;
-import br.com.agenda.agendamento.model.Paciente;
-import br.com.agenda.agendamento.model.Psicologo;
-import br.com.agenda.agendamento.repository.ConsultaRepository;
-import br.com.agenda.agendamento.repository.PacienteRepository;
-import br.com.agenda.agendamento.repository.PsicologoRepository;
+import br.com.agenda.agendamento.service.ConsultaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
+//recebe os metodos HTTP
 @RestController
 @RequestMapping("/consulta")
+@CrossOrigin(origins = "+")
 public class ConsultaController {
-    @Autowired
-    private ConsultaRepository repository;
 
     @Autowired
-    private PacienteRepository pacienteRepository;
-
-    @Autowired
-    private PsicologoRepository psicologoRepository;
+    private ConsultaService consultaService;
 
     @PostMapping
-    public Consulta criarConsulta(@RequestBody Consulta novaConsulta) {
-        if (novaConsulta.getPaciente() == null || novaConsulta.getPaciente().getId() == null) {
-            throw new RuntimeException("Você precisa informar o paciente");
-        }
+    public Consulta cadastrarConsulta(@RequestBody Consulta novaConsulta) {
+        return consultaService.agendarConsulta(novaConsulta);
+    }
 
-        Paciente pacienteReal = pacienteRepository.findById(novaConsulta.getPaciente().getId()).orElseThrow(() ->
-                new RuntimeException("Paciente não encontrado no banco de dados."));
-
-        Psicologo psicologoReal = psicologoRepository.findById(novaConsulta.getPaciente().getId()).orElseThrow(() ->
-                new RuntimeException("Psicólogo não encontrado no banco de dados."));
-
-        novaConsulta.setPaciente(pacienteReal);
-        novaConsulta.setPsicologo(psicologoReal);
-
-        return repository.save(novaConsulta);
-
+    @PatchMapping("/{id}/cancelar")
+    public Consulta cancelarConsulta(@PathVariable Long id){
+        return consultaService.cancelarConsulta(id);
     }
 
     @GetMapping
-    public List<Consulta> listarTodos() {
-        return repository.findAll();
+    public List<Consulta> listarTudo(){
+        return consultaService.listarTodos();
+    }
+
+    @GetMapping("/disponivel")
+    public List<Consulta> listarHorariosLivres(){
+        return consultaService.listarDisponiveis();
     }
 }

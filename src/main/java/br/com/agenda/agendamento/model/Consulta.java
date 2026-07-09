@@ -1,6 +1,7 @@
 package br.com.agenda.agendamento.model;
 
 
+import br.com.agenda.agendamento.enums.StatusConsulta;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -24,7 +25,8 @@ public class Consulta {
 
     private LocalDateTime dataHora;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private StatusConsulta status;
 
     public Consulta(){
 
@@ -62,11 +64,11 @@ public class Consulta {
         this.dataHora = dataHora;
     }
 
-    public String getStatus() {
+    public StatusConsulta getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(StatusConsulta status) {
         this.status = status;
     }
 }
